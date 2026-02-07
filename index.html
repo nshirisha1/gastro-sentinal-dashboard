@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GASTRO-SENTINEL | Healthcare Monitoring Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Chart.js (REQUIRED for live monitor) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div>
+    <h1>GASTRO-SENTINEL</h1>
+    <p>AI-Powered Silent Aspiration Monitoring System</p>
+  </div>
+
+  <div class="top-controls">
+    <button id="themeToggle" title="Toggle Dark Mode">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+    <button id="viewToggle">Caregiver View</button>
+  </div>
+</header>
+
+<!-- ================= CONCEPT NOTE ================= -->
+<section class="concept-note">
+  <i class="fa-solid fa-circle-info"></i>
+  Conceptual hackathon prototype demonstrating patient monitoring, AI-based risk detection,
+  and caregiver alert workflows. Sensor data and predictions are simulated.
+</section>
+
+<!-- ================= PATIENT VIEW ================= -->
+<main id="patientView">
+
+  <!-- PATIENT OVERVIEW -->
+  <section class="card overview">
+    <h2>Patient Overview</h2>
+
+    <div class="overview-grid">
+      <div>
+        <strong>Patient Name:</strong> John Doe<br/>
+        <strong>Patient ID:</strong> GS-1024
+      </div>
+
+      <div id="statusBadge" class="status safe">SAFE</div>
+
+      <div>
+        <strong>Last Swallow:</strong> <span id="lastSwallow">10:42 AM</span><br/>
+        <strong>Total Swallows:</strong> 46<br/>
+        <strong>Abnormal Events:</strong> 2
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE SENSOR MONITOR -->
+  <section class="card">
+    <h2>
+      Live Sensor Monitoring
+      <span class="tag">Demo / Simulated</span>
+    </h2>
+
+    <div class="charts">
+      <div class="chart-box">
+        <canvas id="acousticChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="imuChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="pressureChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI PANEL -->
+  <section class="card ai-panel">
+    <h2>AI Prediction & Risk Assessment</h2>
+
+    <h3 id="aiResult">Normal Swallow</h3>
+
+    <p>
+      Risk Level:
+      <span id="riskLevel" class="low">Low</span>
+    </p>
+
+    <p>
+      Confidence Score:
+      <strong id="confidence">86%</strong>
+    </p>
+
+    <button id="explainBtn">
+      <i class="fa-solid fa-brain"></i>
+      Why this decision?
+    </button>
+  </section>
+
+</main>
+
+<!-- ================= CAREGIVER VIEW ================= -->
+<main id="caregiverView" class="hidden">
+
+  <section class="card">
+    <h2>Caregiver Alerts</h2>
+
+    <div id="alerts">
+      <div class="alert high">
+        🚨 High Aspiration Risk Detected – Caregiver Notified
+        <span>10:30 AM</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Event History</h2>
+    <div class="logs" id="logs">
+      <div>10:42 AM – Normal Swallow – Stable</div>
+      <div>10:30 AM – Risk Detected – Alert Sent</div>
+      <div>09:55 AM – Pattern Anomaly – Logged</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= AI EXPLANATION MODAL ================= -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <h3>AI Explainability</h3>
+    <p>
+      The AI model detected abnormal timing and intensity mismatch across
+      acoustic, vibration, and pressure signals compared to baseline swallow
+      patterns. This multi-sensor inconsistency increases aspiration risk probability.
+    </p>
+    <button id="closeModal">Close</button>
+  </div>
+</div>
+
+<!-- ================= DEVICE STATUS ================= -->
+<footer class="card device">
+  <h2>Device & Sensor Status</h2>
+
+  <div class="device-grid">
+    <div>📡 Sensors: <span class="ok">Connected</span></div>
+    <div>🔋 Battery Level: 78%</div>
+    <div>⏱ Last Sync: 1 min ago</div>
+  </div>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script src="script.js?v=3"></script>
+
+</body>
+</html>
